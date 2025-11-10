@@ -11,9 +11,20 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 class DashboardController extends AbstractController
 {
     #[Route('/dashboard', name: 'app_dashboard')]
-    #[IsGranted('ROLE_USER', message: 'Access Denied: You do not have permission to access this area.', statusCode: 403)]
     public function index(): Response
     {
-        return new Response("Welcome to the dashboard! (Protected Area)");
-    }
+        $user = $this->getUser();
+
+
+        $isAdmin = $this->isGranted('ROLE_ADMIN');
+        $isUser = $this->isGranted('ROLE_USER');
+
+        if (!$isAdmin && !$isUser) {
+            throw $this->createAccessDeniedException();
+        }
+        return $this->render('dashboard/index.html.twig', [
+            'IsUser' => $user,
+            'isAdmin' => $isAdmin,
+        ]);
+      }
 }

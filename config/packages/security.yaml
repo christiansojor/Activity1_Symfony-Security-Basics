@@ -4,7 +4,17 @@ security:
         Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
     # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
     providers:
-        users_in_memory: { memory: null }
+        in_memory:
+            memory:
+                users:
+                    admin:
+                        password: '$2y$13$Xvf0N6Zkr.oYfkaYosOBguB9rvf3.p1Q.ckcTCMVk3RvN3/sJQ8Vy'
+                        roles:
+                            - ROLE_ADMIN
+                    user:
+                        password: '$2y$13$qM0S4yTLevQeUl6IXANBXOnocnky8DnyOYJ7V8jyLBQF1ykxqk09W'
+                        roles:
+                            - ROLE_USER
             # memory:
             #     users:
             #         user:
@@ -16,8 +26,10 @@ security:
             security: false
         main:
             lazy: true
-            provider: users_in_memory
+            provider: in_memory
             stateless: true
+            http_basic:
+                realm: 'Secured Area'
             # form_login:
             #     login_path: login
             #     check_path: login
@@ -33,7 +45,8 @@ security:
     # Easy way to control access for large sections of your site
     # Note: Only the *first* access control that matches will be used
     access_control:
-        - {path: ^/dashboard, roles: ROLE_USER }
+        # - {path: ^/dashboard, roles: [ROLE_USER, ROLE_ADMIN]} 
+        # - {path: ^/dashboard, roles: ROLE_ADMIN }
 
         # - { path: ^/admin, roles: ROLE_ADMIN }
         # - { path: ^/profile, roles: ROLE_USER }
